@@ -1,0 +1,16 @@
+model BotConversation {
+  id         Int      @id @default(autoincrement())
+  externalId String   @unique @map("external_id")
+  sender     String
+  text       String?
+  type       String?
+  uri        String?
+  response   Json?
+  formerId   Int      @map("former_id")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+  former     User     @relation(fields: [formerId], references: [id], onDelete: Cascade)
+
+  @@index([formerId])
+  @@map("bot_conversations")
+}

@@ -1,0 +1,23 @@
+enum MotivationType {
+  MOTIVATION
+  SALES_OVERVIEW
+}
+
+model Motivation {
+  id          Int            @id @default(autoincrement())
+  type        MotivationType
+  title       String
+  bannerText  String?        @map("banner_text")
+  subtitle    String?        @map("sub_text")
+  icon        String?
+  image       String?
+  sortOrder   Int            @default(0) @map("sort_order")
+  status      String         @default("ACTIVE")
+  createdBy   Int?           @map("created_by")
+  updatedBy   Int?           @map("updated_by")
+  createdAt   DateTime       @default(now()) @map("created_at")
+  updatedAt   DateTime       @updatedAt @map("updated_at")
+
+  @@index([type, status, sortOrder])
+  @@map("motivations")
+}

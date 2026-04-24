@@ -1,0 +1,16 @@
+model Payment {
+  id        Int      @id @default(autoincrement())
+  orderId   Int      @map("order_id")
+  userId    Int?     @map("user_id")
+  paymentId String?  @map("payment_id")
+  txnId     String?  @map("txn_id")
+  amount    Float
+  status    String   @default("PENDING")
+  response  Json?    @map("response")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  order     Order    @relation(fields: [orderId], references: [id])
+  user      User?    @relation(fields: [userId], references: [id])
+
+  @@map("payments")
+}

@@ -1,0 +1,13 @@
+model Banklist {
+  id        Int      @id @default(autoincrement())
+  bankName  String?  @map("bank_name")
+  accountNo String?  @map("account_no")
+  ifscCode  String?  @map("ifsc_code")
+  address   String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  settlements DeliveryBoySettlement[] @relation("BanklistSettlements")
+
+  @@map("banklists")
+}

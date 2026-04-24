@@ -1,0 +1,28 @@
+model BusinessLocation {
+  id                  Int      @id @default(autoincrement())
+  name                String
+  odooLocationId      Int?     @map("odoo_location_id")
+  code                String?
+  companyId           Int?     @map("company_id")
+  companyName         String?  @map("company_name")
+  crmCompanyId        String?  @map("crm_company_id")
+  state               String?
+  city                String?
+  pincode             String?
+  address             String?
+  lat                 Float?
+  long                Float?
+  gstin               String?
+  /// GRAMIK | DARKSTORE
+  locationType        String   @default("GRAMIK") @map("location_type")
+  status              String   @default("ACTIVE")
+  contactPersonName   String?  @map("contact_person_name")
+  contactPersonNumber String?  @map("contact_person_number")
+  contactPersonMobile String?  @map("contact_person_mobile")
+  variantInventories  VariantInventory[]
+  orders              Order[]
+  createdAt           DateTime @default(now()) @map("created_at")
+  updatedAt           DateTime @updatedAt @map("updated_at")
+
+  @@map("business_locations")
+}

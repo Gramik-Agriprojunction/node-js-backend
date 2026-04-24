@@ -1,0 +1,65 @@
+enum CropStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum Season {
+  KHARIF
+  RABI
+  ZAID
+  PERENNIAL
+}
+
+model Crop {
+  id     Int        @id @default(autoincrement())
+  name   String     @unique
+  status CropStatus @default(ACTIVE)
+  sortOrder Int     @default(0) @map("sort_order")
+
+  varieties CropVariety[]
+  seasons   CropSeason[]
+  crops     ProductCrop[] 
+  
+  userCrops UserCrop[]
+
+  imageId Int?
+  image   Media? @relation("Crop_image", fields: [imageId], references: [id])
+
+  iconId Int?
+  icon   Media? @relation("Crop_icon", fields: [iconId], references: [id])
+
+  createdBy    Int?              @map("created_by")
+  updatedBy    Int?              @map("updated_by")
+  stageMasters CropStageMaster[]
+  createdAt    DateTime          @default(now()) @map("created_at")
+  updatedAt    DateTime?         @updatedAt @map("updated_at")
+
+  landTreatments LandTreatment[]
+  states    CropState[]
+
+  @@index([sortOrder, id])
+}
+
+model CropVariety {
+  id           Int               @id @default(autoincrement())
+  name         String
+  duration       String?   
+  yieldPotential String?
+  remark         String?
+  cropId       Int
+  crop         Crop              @relation(fields: [cropId], references: [id], onDelete: Cascade)
+  stageMasters CropStageMaster[]
+  userCrops    UserCrop[]
+  userCropVarieties UserCropVariety[]
+
+  @@unique([cropId, name])
+}
+
+model CropSeason {
+  id     Int    @id @default(autoincrement())
+  season Season
+  cropId Int
+  crop   Crop   @relation(fields: [cropId], references: [id], onDelete: Cascade)
+
+  @@unique([cropId, season])
+}

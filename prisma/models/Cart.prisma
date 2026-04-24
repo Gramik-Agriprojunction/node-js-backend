@@ -1,0 +1,17 @@
+model Cart {
+  id             Int        @id @default(autoincrement())
+  userId         Int?       @unique @map("user_id")
+  createdBy      Int?       @map("created_by")
+  totalItems     Int        @default(0) @map("total_items")
+  totalAmount    Decimal    @default(0) @map("total_amount")
+  createdAt      DateTime   @default(now()) @map("created_at")
+  updatedAt      DateTime   @updatedAt @map("updated_at")
+  couponCode     String?    @map("coupon_code")
+  couponDiscount Decimal    @default(0) @map("coupon_discount")
+  discount       Decimal    @default(0) @map("discount")
+  items          CartItem[]
+  user           User?      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdByUser  User?      @relation("CartCreatedBy", fields: [createdBy], references: [id], onDelete: SetNull)
+
+  @@map("carts")
+}

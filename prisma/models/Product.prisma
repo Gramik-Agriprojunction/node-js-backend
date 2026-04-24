@@ -1,0 +1,257 @@
+enum ProductStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum VideoProvider {
+  YOUTUBE
+  VIMEO
+  DAILYMOTION
+}
+
+enum DiscountType {
+  FLAT
+  PERCENTAGE
+}
+
+enum ShippingType {
+  FREE
+  FLAT_RATE
+  CALCULATED
+}
+
+enum InventoryAction {
+  STOCK_IN
+  STOCK_OUT
+  RESERVED
+  RELEASED
+  ADJUSTED
+  RETURNED
+}
+
+model Product {
+  id               Int                  @id @default(autoincrement())
+  name             String
+  slug             String               @unique
+  status           ProductStatus        @default(ACTIVE)
+  odooProductId    String?              @unique @map("odoo_product_id")
+  odooSku          String?              @map("odoo_sku")
+  odooPrice        Float?               @map("odoo_price")
+  odooUpdated      Boolean              @default(false) @map("odoo_updated")
+  gstTax           Float?               @default(0) @map("gst_tax")
+  discount         Float?               @default(0)
+  discountType     DiscountType         @default(FLAT) @map("discount_type")
+  sku              String?              @unique
+  hsnCode          String?              @map("hsn_code")
+  length           Float?               @map("length")
+  weight           Float?
+  width            Float?
+  height           Float?
+  thumbnailId      Int?                 @map("thumbnail_id")
+  thumbnail        Media?               @relation(fields: [thumbnailId], references: [id])
+  videoProvider    VideoProvider?       @map("video_provider")
+  videoLink        String?              @map("video_link")
+  description      String?              @db.Text
+  shortDescription String?              @map("short_description") @db.Text
+  tagline          String?              @db.Text
+  benefits         String?              @db.Text
+  formulation      String?
+  dosage           String?
+  observationDays  Json?                @map("observation_days")
+  packSize         String?              @map("pack_size")
+  packPrice        Float?               @default(0) @map("pack_price")
+  price            Float?               @default(0)
+  minimumBulkSellingCount Int?          @default(1) @map("minimum_bulk_selling_count")
+  isAvailableForBulkSelling Boolean     @default(true) @map("is_available_for_bulk_selling")
+  categoryId       Int                  @map("category_id")
+  category         Category             @relation(fields: [categoryId], references: [id])
+  subCategoryId    Int?                 @map("sub_category_id")
+  subCategory      SubCategory?         @relation(fields: [subCategoryId], references: [id])
+  brandId          Int?                 @map("brand_id")
+  brand            Brand?               @relation(fields: [brandId], references: [id])
+  crops            ProductCrop[]
+  tags             ProductTag[]
+  gallery          ProductGallery[]
+  howToUse         ProductHowToUse[]
+  translations     ProductTranslation[]
+  shipping         ProductShipping?
+  variants         ProductVariant[]
+  reviews          ProductReview[]
+  cartItems        CartItem[]
+  cropStages       CropStageProduct[]
+  wishlists        Wishlist[]
+  createdBy        Int?                 @map("created_by")
+  updatedBy        Int?                 @map("updated_by")
+  createdAt        DateTime             @default(now()) @map("created_at")
+  updatedAt        DateTime?            @updatedAt @map("updated_at")
+
+  landTreatments   LandTreatment[]
+  diseases         ProductDisease[]
+  cattleFeedSaleItems CattleFeedSaleItem[]
+}
+
+model ProductCrop {
+  id Int @id @default(autoincrement())
+
+  productId Int @map("product_id")
+  cropId    Int @map("crop_id")
+
+  cartItems        CartItem[]
+  cropStages       CropStageProduct[]
+  recentlyViewedBy RecentlyViewedProduct[]
+
+  createdBy Int? @map("created_by")
+  updatedBy Int? @map("updated_by")
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  crop    Crop    @relation(fields: [cropId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, cropId])
+  @@map("product_crops")
+}
+
+model ProductHowToUse {
+  id        Int     @id @default(autoincrement())
+  productId Int     @map("product_id")
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  heading     String
+  description String? @db.Text
+  sortOrder   Int     @default(0) @map("sort_order")
+
+  @@map("product_how_to_use")
+}
+
+model ProductTag {
+  productId Int    @map("product_id")
+  tagName   String @map("tag_name")
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([productId, tagName])
+}
+
+model ProductGallery {
+  id        Int     @id @default(autoincrement())
+  imageId   Int     @map("image_id")
+  image     Media   @relation(fields: [imageId], references: [id])
+  sortOrder Int     @default(0) @map("sort_order")
+  productId Int     @map("product_id")
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+model ProductTranslation {
+  id        Int     @id @default(autoincrement())
+  productId Int     @map("product_id")
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  language    String
+  name        String
+  description String? @db.Text
+
+  @@unique([productId, language])
+}
+
+model ProductShipping {
+  id        Int     @id @default(autoincrement())
+  productId Int     @unique @map("product_id")
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  shippingType  ShippingType @default(FLAT_RATE) @map("shipping_type")
+  shippingCost  Float?       @default(0) @map("shipping_cost")
+  freeAbove     Float?       @map("free_above")
+  isCOD         Boolean      @default(true) @map("is_COD")
+  estimatedDays Int?         @map("estimated_days")
+}
+
+model ProductVariant {
+  id        Int     @id @default(autoincrement())
+  sku       String
+  status    String  @default("ACTIVE")
+  odooVariantId String? @map("odoo_variant_id")
+  productId Int     @map("product_id")
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  variantValues  ProductVariantValue[]
+  inventory      VariantInventory[]
+  locationPrices ProductVariantLocationPrice[]
+  cartItems      CartItem[]
+  cattleFeedSaleItems CattleFeedSaleItem[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+}
+
+model ProductVariantValue {
+  variantId        Int @map("variant_id")
+  attributeValueId Int @map("attribute_value_id")
+
+  variant        ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  attributeValue AttributeValue @relation(fields: [attributeValueId], references: [id], onDelete: Cascade)
+
+  @@id([variantId, attributeValueId])
+}
+
+model ProductVariantLocationPrice {
+  id        Int            @id @default(autoincrement())
+  variantId Int            @map("variant_id")
+  variant   ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  stateId   Int            @map("state_id")
+  state     State          @relation(fields: [stateId], references: [id], onDelete: Cascade)
+  odooStateId Int?         @map("odoo_state_id")
+
+  originalPrice     Float?  @map("original_price")
+  farmerPrice     Float?  @map("farmer_price")
+  sellerPrice     Float?  @map("seller_price")
+  discount        Float?  @default(0) @map("discount")
+  stock           Int     @default(1000)
+  isAvailable     Boolean @default(true) @map("is_available")
+  status          Status  @default(ACTIVE)
+  quantityPerBox  Int?    @map("quantity_per_box")
+
+  cartItems CartItem[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([variantId, stateId])
+  @@map("product_variant_location_prices")
+}
+model VariantInventory {
+  id        Int            @id @default(autoincrement())
+  variantId Int            @map("variant_id")
+  variant   ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  businessLocationId Int? @map("business_location_id")
+  businessLocation   BusinessLocation? @relation(fields: [businessLocationId], references: [id], onDelete: SetNull)
+  companyId          Int?            @map("company_id")
+
+  odooVariantId          String? @map("odoo_variant_id")
+  odooBusinessLocationId String? @map("odoo_business_location_id")
+
+  action   InventoryAction
+  quantity Int
+  note     String?
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([businessLocationId])
+  @@index([odooVariantId, odooBusinessLocationId])
+  @@unique([odooVariantId, odooBusinessLocationId])
+}
+
+model ProductDisease {
+  id Int @id @default(autoincrement())
+
+  productId Int @map("product_id")
+  diseaseId Int @map("disease_id")
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  disease Disease @relation(fields: [diseaseId], references: [id], onDelete: Cascade)
+
+  createdBy Int? @map("created_by")
+  updatedBy Int? @map("updated_by")
+
+  @@unique([productId, diseaseId])
+  @@map("product_diseases")
+}

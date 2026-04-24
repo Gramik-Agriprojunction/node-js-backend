@@ -1,0 +1,36 @@
+model LandTreatment {
+  id Int @id @default(autoincrement())
+
+  farmerId        Int      @map("farmer_id")
+  totalLandArea   Float?   @map("total_land_area")
+  treatedLandArea Float?   @map("treated_land_area")
+
+  initialLandImages Json? @map("initial_land_images")
+  initialLandValues Json? @map("initial_land_values")
+  observations      Json? @map("observations")
+
+  dateOfSowing DateTime? @map("date_of_sowing")
+  noOfDays     Int?      @map("no_of_days")
+
+  createdBy Int? @map("created_by")
+
+  productId Int? @map("product_id")
+  cropId    Int? @map("crop_id")
+
+  farmer        User   @relation("LandTreatmentFarmer", fields: [farmerId], references: [id], onDelete: Cascade)
+  createdByUser User?  @relation("LandTreatmentCreatedBy", fields: [createdBy], references: [id], onDelete: SetNull)
+  product       Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  crop          Crop?    @relation(fields: [cropId], references: [id], onDelete: SetNull)
+
+  observationEntries LandTreatmentObservation[]
+
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime? @updatedAt @map("updated_at")
+
+  @@index([farmerId])
+  @@index([productId])
+  @@index([cropId])
+  @@index([createdBy])
+  @@map("land_treatments")
+}
+

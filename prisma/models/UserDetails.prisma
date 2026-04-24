@@ -1,0 +1,36 @@
+model UserDetails {
+  id            Int       @id @default(autoincrement())
+  photo         String?
+  parentBsoId   Int?      @map("parent_bso_id")
+  parentDsoId   Int?      @map("parent_dso_id")
+  pan           String?
+  aadhaar       String?
+  panPhoto      String?   @map("pan_photo")
+  aadhaarPhoto  String?   @map("aadhaar_photo")
+  accountHolder String?   @map("account_holder")
+  bankName      String?   @map("bank_name")
+  accountNo     String?   @map("account_no")
+  ifsc          String?
+  licenseNo     String?   @map("license_no")
+  vehicleNo     String?   @map("vehicle_no")
+   shopName            String?  @map("shop_name")
+  banfInfo            String?  @map("banf_info")
+  seedLicenseNo       String?  @map("seed_license_no")
+  pesticideLicenseNo  String?  @map("pesticide_license_no")
+  fertilizerLicenseNo String?  @map("fertilizer_license_no")
+  gstNumber           String?  @map("gst_number")
+  warehouseId         Int?     @map("warehouse_id")
+  seedLicense       String?  @map("seed_license")
+  pesticideLicense  String?  @map("pesticide_license")
+  fertilizerLicense String?  @map("fertilizer_license")
+  panFile           String?  @map("pan_file")
+  gstFile           String?  @map("gst_file")
+  shopPhoto         String?  @map("shop_photo")
+  userId        Int       @unique @map("user_id")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+  deletedAt     DateTime? @map("deleted_at")
+  user          User      @relation("UserDetailsToUser", fields: [userId], references: [id])
+
+  @@map("user_details")
+}

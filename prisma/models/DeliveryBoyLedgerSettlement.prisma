@@ -1,0 +1,16 @@
+/** Pivot: links a ledger row to a settlement batch (+ order context). */
+model DeliveryBoyLedgerSettlement {
+  id            Int @id @default(autoincrement())
+  ledgerId      Int @map("ledger_id")
+  settlementId  Int @map("settlement_id")
+  orderId       Int @map("order_id")
+
+  ledger     DeliveryBoyLedger     @relation(fields: [ledgerId], references: [id], onDelete: Cascade)
+  settlement DeliveryBoySettlement @relation("LedgerSettlementPivot", fields: [settlementId], references: [id], onDelete: Cascade)
+  order      Order                 @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([ledgerId])
+  @@index([settlementId])
+  @@index([orderId])
+  @@map("delivery_boy_ledger_settlements")
+}

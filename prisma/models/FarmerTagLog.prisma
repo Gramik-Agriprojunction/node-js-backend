@@ -1,0 +1,18 @@
+model FarmerTagLog {
+  id         Int      @id @default(autoincrement())
+  farmerId   Int      @map("farmer_id")
+  taggedById Int?     @map("tagged_by_id")
+  tab        String?
+  callType   String?  @map("call_type")
+  levelTag   String?  @map("level_tag")
+  cropCattle String?  @map("crop_cattle")
+  remark     String?  @db.Text
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  farmer   User  @relation("FarmerTagLogFarmer", fields: [farmerId], references: [id], onDelete: Cascade)
+  taggedBy User? @relation("FarmerTagLogAuthor", fields: [taggedById], references: [id], onDelete: SetNull)
+
+  @@index([farmerId])
+  @@index([createdAt])
+  @@map("farmer_tag_logs")
+}

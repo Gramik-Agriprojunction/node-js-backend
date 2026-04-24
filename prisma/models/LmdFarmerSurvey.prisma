@@ -1,0 +1,22 @@
+model LmdFarmerSurvey {
+  id           Int      @id @default(autoincrement())
+  farmerId     Int      @map("farmer_id")
+  currentCrop  Json?    @map("current_crop")
+  cropProblems Json?    @map("crop_problems")
+  rabiSeason   Json?    @map("rabi_season")
+  kharifSeason Json?    @map("kharif_season")
+  zaidSeason   Json?    @map("zaid_season")
+  cows         Int      @default(0)
+  buffalo      Int      @default(0)
+  milkLitre    Float?   @map("milk_litre")
+  todayFodder  Json?    @map("today_fodder")
+  nextExpense  Json?    @map("next_expense")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  farmer User @relation("LmdFarmerSurveyFarmer", fields: [farmerId], references: [id], onDelete: Cascade)
+
+  @@unique([farmerId])
+  @@index([farmerId])
+  @@map("lmd_farmer_surveys")
+}

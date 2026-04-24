@@ -1,0 +1,3 @@
+-- No-op migration.
+-- This migration is intentionally empty because it references tables that are
+-- created in later baseline migration order during reset/shadow DB flow.

@@ -1,0 +1,24 @@
+model ExotelCampaignRunning {
+  id            Int      @id @default(autoincrement())
+  name          String
+  state         String?
+  district      String?
+  pincode       String?
+  campaignId    Int      @map("campaign_id")
+  leadId        Int      @map("lead_id")
+  totalNumbers  Int      @default(0) @map("total_numbers")
+  totalUploaded Int      @default(0) @map("total_uploaded")
+  type          String?  @default("Location")
+  start         DateTime?
+  end           DateTime?
+  orderType     String?  @map("order_type")
+  cartType      String?  @map("cart_type")
+  callStatus    Int?     @default(0) @map("call_status")
+  contactRange  String?  @map("contact_range")
+  orderRange    String?  @map("order_range")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  @@index([campaignId])
+  @@map("exotel_campaigns_running")
+}

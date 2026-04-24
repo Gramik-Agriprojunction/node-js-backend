@@ -1,0 +1,8 @@
+ALTER TABLE "targets"
+ADD COLUMN IF NOT EXISTS "connection_target" DOUBLE PRECISION,
+ADD COLUMN IF NOT EXISTS "my_agri_input_target" DOUBLE PRECISION,
+ADD COLUMN IF NOT EXISTS "my_cattle_feed_target" DOUBLE PRECISION,
+ADD COLUMN IF NOT EXISTS "agri_input_commission" DOUBLE PRECISION,
+ADD COLUMN IF NOT EXISTS "cattle_feed_commission" DOUBLE PRECISION,
+ADD COLUMN IF NOT EXISTS "connection_agri_input_target" DOUBLE PRECISION,
+ADD COLUMN IF NOT EXISTS "connection_cattle_feed_target" DOUBLE PRECISION;

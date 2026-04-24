@@ -1,0 +1,21 @@
+model DeliveryBoyLedger {
+  id               Int      @id @default(autoincrement())
+  orderId          Int      @map("order_id")
+  deliveryBoyId    Int      @map("delivery_boy_id")
+  collectedAmount  Float    @default(0) @map("collected_amount")
+  depositeAmount   Float?   @map("deposite_amount")
+  qrId             String?  @map("qr_id")
+  type             String?
+  status           String?
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  order        Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  deliveryBoy  User  @relation("DeliveryBoyLedgerUser", fields: [deliveryBoyId], references: [id], onDelete: Cascade)
+
+  ledgerSettlements DeliveryBoyLedgerSettlement[]
+
+  @@index([orderId])
+  @@index([deliveryBoyId])
+  @@map("delivery_boy_ledger")
+}

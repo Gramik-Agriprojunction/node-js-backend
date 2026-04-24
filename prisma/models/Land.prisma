@@ -1,0 +1,9 @@
+model Land {
+  id         Int        @id @default(autoincrement())
+  lat        Float?
+  long       Float?
+  crop       String?
+  sowingArea Float?     @map("sowing_area")
+  userCrops  UserCrop[]
+  user       User?
+}

@@ -1,0 +1,5 @@
+ALTER TABLE "Product"
+ADD COLUMN IF NOT EXISTS "barcode_value" TEXT,
+ADD COLUMN IF NOT EXISTS "barcode_image" TEXT,
+ADD COLUMN IF NOT EXISTS "qr_code_value" TEXT,
+ADD COLUMN IF NOT EXISTS "qr_code_image" TEXT;

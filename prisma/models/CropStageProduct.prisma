@@ -1,0 +1,13 @@
+model CropStageProduct {
+  id            Int             @id @default(autoincrement())
+  stageMasterId Int             @map("stage_master_id")
+  productCropId Int             @map("product_crop_id")
+  productId     Int             @map("product_id")
+  createdAt     DateTime        @default(now()) @map("created_at")
+  productCrop   ProductCrop     @relation(fields: [productCropId], references: [id])
+  product       Product         @relation(fields: [productId], references: [id])
+  stageMaster   CropStageMaster @relation(fields: [stageMasterId], references: [id])
+
+  @@unique([stageMasterId, productId])
+  @@map("crop_stage_product")
+}

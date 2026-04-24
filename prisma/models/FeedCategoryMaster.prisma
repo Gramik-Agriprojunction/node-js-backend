@@ -1,0 +1,12 @@
+model FeedCategoryMaster {
+  id     Int    @id @default(autoincrement())
+  nameEn String @map("name_en")
+  nameHi String @map("name_hi")
+
+  feedMappings FeedCategory[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("feed_category_master")
+}

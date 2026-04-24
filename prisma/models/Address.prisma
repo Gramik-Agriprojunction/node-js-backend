@@ -1,0 +1,24 @@
+model Address {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  odooId    String?  @unique @map("odoo_id")
+  fullName  String   @map("full_name")
+  mobile    String
+  address   String
+  landMark  String?  @map("land_mark")
+  city      String
+  stateName String   @map("state_name")
+  district  String?
+  block     String?
+  village   String?
+  pinCode   String   @map("pin_code")
+  lat       Float?
+  long      Float?
+  createdBy Int      @map("created_by")
+  isDefault Boolean  @default(false) @map("is_default")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("addresses")
+}

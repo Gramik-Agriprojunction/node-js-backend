@@ -1,0 +1,61 @@
+model Permission {
+  id            Int              @id @default(autoincrement())
+  resource      Resource
+  action        Action
+  subject       String           @default("")
+  description   String?
+  createdAt     DateTime         @default(now()) @map("created_at")
+  updatedAt     DateTime         @updatedAt @map("updated_at")
+  createdBy     Int?             @map("created_by")
+  createdByUser User?            @relation(fields: [createdBy], references: [id], map: "fk_permission_created_by")
+  roles         RolePermission[]
+
+  @@unique([resource, action, subject])
+  @@index([resource])
+  @@index([createdBy], map: "permissions_created_by_fkey")
+  @@map("permissions")
+}
+
+enum Resource {
+  USER
+  ROLE
+  PERMISSION
+  ROLEPERMISSION
+  CATEGORY
+  BRAND
+  ATTRIBUTE
+  CROP
+  PRODUCT
+  MEDIA
+  DISEASE
+  ORDER
+  ORDER_CONFIRM
+  ORDER_CANCEL
+  ORDER_MANIFEST
+  ORDER_DELIVERY
+  COUPON
+  SHIPPING
+  ADDRESS
+  BUSINESS_LOCATION
+  TARGET
+  SCHEME
+  CAMPAIGN
+  FAQ
+  ACTIVITY
+  PEER_PARTNER
+  LMD
+  FACEBOOK
+  IVR
+  RAZORPAY
+  DASHBOARD
+  NOTIFICATION
+}
+
+enum Action {
+  VIEW
+  CREATE
+  UPDATE
+  DELETE
+
+  @@map("action")
+}

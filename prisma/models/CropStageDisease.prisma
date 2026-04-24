@@ -1,0 +1,11 @@
+model CropStageDisease {
+  id            Int             @id @default(autoincrement())
+  stageMasterId Int             @map("stage_master_id")
+  diseaseId     Int             @map("disease_id")
+  createdAt     DateTime        @default(now()) @map("created_at")
+  stageMaster   CropStageMaster @relation(fields: [stageMasterId], references: [id], onDelete: Cascade)
+  disease       Disease         @relation(fields: [diseaseId], references: [id])
+
+  @@unique([stageMasterId, diseaseId])
+  @@map("crop_stage_disease")
+}

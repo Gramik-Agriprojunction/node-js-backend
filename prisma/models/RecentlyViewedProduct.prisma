@@ -1,0 +1,13 @@
+model RecentlyViewedProduct {
+  id            Int         @id @default(autoincrement())
+  userId        Int         @map("user_id")
+  productCropId Int         @map("product_crop_id")
+  createdAt     DateTime    @default(now()) @map("created_at")
+  productCrop   ProductCrop @relation(fields: [productCropId], references: [id], onDelete: Cascade)
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productCropId])
+  @@index([userId, createdAt])
+  @@index([productCropId, createdAt])
+  @@map("recently_viewed_products")
+}

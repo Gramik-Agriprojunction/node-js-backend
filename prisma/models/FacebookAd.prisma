@@ -1,0 +1,13 @@
+model FacebookAd {
+  id              Int      @id @default(autoincrement())
+  adId            String   @unique @map("ad_id")
+  campaignId      String?  @map("campaign_id")
+  campaignName    String?  @map("campaign_name")
+  leadGenFormId   String?  @map("lead_gen_form_id")
+  message         String?  @db.Text
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  @@index([campaignId])
+  @@map("facebook_ads")
+}

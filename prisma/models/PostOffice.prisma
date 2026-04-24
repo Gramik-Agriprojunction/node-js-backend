@@ -1,0 +1,18 @@
+/// India post office master (pincode directory). Maps to table `locations`.
+model PostOffice {
+  id               Int      @id @default(autoincrement())
+  postOfficeName   String?  @map("post_office_name") @db.Text
+  pincode          Int
+  districtId       Int      @map("district_id")
+  stateId          Int      @map("state_id")
+  block            String?  @db.VarChar(255)
+  taluka           String?  @db.VarChar(255)
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  district District @relation(fields: [districtId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  state    State    @relation(fields: [stateId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([pincode])
+  @@map("locations")
+}

@@ -1,0 +1,17 @@
+model Media {
+  id                Int              @id @default(autoincrement())
+  name              String?
+  file              String
+  created_at        DateTime         @default(now())
+  updated_at        DateTime         @updatedAt
+  deleted_at        DateTime?
+  cropIcons         Crop[]           @relation("Crop_icon")
+  cropImages        Crop[]           @relation("Crop_image")
+  cropStagePopIcons CropStageMaster[] @relation("CropStagePopIcon")
+  productThumbnails Product[]
+  productGallery    ProductGallery[]
+  brands            Brand[]
+  categories        Category[]
+  schemes    Scheme[] 
+  paymentMethods    PaymentMethod[]
+}

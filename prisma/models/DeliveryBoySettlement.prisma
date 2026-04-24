@@ -1,0 +1,26 @@
+model DeliveryBoySettlement {
+  id            Int       @id @default(autoincrement())
+  settlementId  String?   @map("settlement_id")
+  bankListId    Int?      @map("bank_list_id")
+  deliveryBoyId Int       @map("delivery_boy_id")
+  amount        Float     @default(0)
+  reciept       String?   @map("reciept")
+  verifyDate    DateTime? @map("verify_date") @db.Timestamp(6)
+  verifyBy      Int?      @map("verify_by")
+  type          String?
+  status        String?   @default("pending")
+  comment       String?
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  deliveryBoy User      @relation("DeliveryBoySettlementDeliveryBoy", fields: [deliveryBoyId], references: [id], onDelete: Cascade)
+  verifiedBy  User?     @relation("DeliveryBoySettlementVerifiedBy", fields: [verifyBy], references: [id], onDelete: SetNull)
+  banklist    Banklist? @relation("BanklistSettlements", fields: [bankListId], references: [id], onDelete: SetNull)
+
+  ledgerLinks DeliveryBoyLedgerSettlement[] @relation("LedgerSettlementPivot")
+
+  @@index([deliveryBoyId])
+  @@index([bankListId])
+  @@index([verifyBy])
+  @@map("delivery_boy_settlements")
+}

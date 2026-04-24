@@ -1,0 +1,20 @@
+model CashSettlement {
+  id            Int      @id @default(autoincrement())
+  orderId       Int      @map("order_id")
+  lmdUserId     Int      @map("lmd_user_id")
+  amount        Float
+  status        String   @default("PENDING")
+  transferAmount Float?  @map("transfer_amount")
+  upiScreenshot String?  @map("upi_screenshot")
+  receipt       String?
+  note          String?
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  order   Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  lmdUser User  @relation("CashSettlementLmdUser", fields: [lmdUserId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  @@index([lmdUserId, status])
+  @@map("cash_settlements")
+}

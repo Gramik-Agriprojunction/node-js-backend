@@ -1,0 +1,11 @@
+model MeetingAgenda {
+  id                Int       @id @default(autoincrement())
+  agenda            String
+  status            String    @default("ACTIVE")
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+  meetingsAsComp    Meeting[] @relation("MeetingCompProducts")
+  meetingsAsPrimary Meeting[] @relation("MeetingPrimaryAgenda")
+
+  @@map("meeting_agendas")
+}

@@ -1,0 +1,19 @@
+model SubSubCategory {
+  id            Int                  @id @default(autoincrement())
+  name          String               @unique
+  status        SubSubCategoryStatus @default(ACTIVE)
+  keywords      String?
+  subCategoryId Int                  @map("sub_category_id")
+  createdBy     Int?                 @map("created_by")
+  updatedBy     Int?                 @map("updated_by")
+  createdAt     DateTime             @default(now()) @map("created_at")
+  updatedAt     DateTime?            @updatedAt @map("updated_at")
+  subCategory   SubCategory          @relation(fields: [subCategoryId], references: [id], onDelete: Cascade)
+
+  @@map("sub_sub_categories")
+}
+
+enum SubSubCategoryStatus {
+  ACTIVE
+  INACTIVE
+}

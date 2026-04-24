@@ -1,0 +1,65 @@
+model Order {
+  id              Int            @id @default(autoincrement())
+  code            String?        @unique @map("code")
+  otp             String?        @map("otp")
+  userId          Int?           @map("user_id")
+  businessLocationId Int?        @map("business_location_id")
+  addressId       Int            @map("address_id")
+  shippingAddress Json?          @map("shipping_address")
+  billingAddress  Json?          @map("billing_address")
+  status          String         @default("PENDING")
+  subtotal        Float
+  discount        Float          @default(0)
+  couponCode      String?        @map("coupon_code")
+  couponDiscount  Float          @default(0) @map("coupon_discount")
+  taxValue        Float?         @default(0) @map("tax_value")
+  deliveryFee     Float          @default(0) @map("delivery_fee")
+  totalAmount     Float          @map("total_amount")
+  paymentMode     String         @map("payment_mode")
+  paymentStatus   String         @default("PENDING") @map("payment_status")
+  paymentQrId     String?        @map("payment_qr_id")
+  paymentQrImage  String?        @map("payment_qr_image")
+  paymentQrStatus String?        @map("payment_qr_status")
+  paymentQrExpiresAt DateTime?   @map("payment_qr_expires_at")
+  /** Admin "Mark as paid" on delivered UPI/COD — UPI ref / bank txn id, etc. */
+  manualPaymentTxnId String?     @map("manual_payment_txn_id") @db.Text
+  /** Public URL of payment screenshot uploaded via admin media. */
+  manualPaymentScreenshotUrl String? @map("manual_payment_screenshot_url") @db.Text
+  odooOrderId     Int?           @map("odoo_order_id")
+  /** Stock picking id from Odoo (inventory API); used for update_transit_details, not sale order id. */
+  odooDeliveryPickingId Int?     @map("odoo_delivery_picking_id")
+  odooLocationId  Int?           @map("odoo_location_id")
+  invoiceDownloadUrl String?     @map("invoice_download_url")
+  createdAt       DateTime       @default(now()) @map("createdAt")
+  updatedAt       DateTime       @updatedAt @map("updatedAt")
+  walletDeduction Float          @default(0) @map("wallet_deduction")
+  cancelReason    String?        @map("cancel_reason")
+  source          SourceType?    @map("source")
+  createdBy       Int?           @map("created_by")
+  updatedBy       Int?           @map("updated_by")
+  confirmedBy     Int?           @map("confirmed_by")
+  confirmedAt     DateTime?      @db.Timestamp(6)
+  cancelledAt     DateTime?      @db.Timestamp(6)
+
+  deliveryPartnerId Int? @map("delivery_partner")
+
+  items           OrderItem[]
+  couponUses      CouponUse[]
+  payments        Payment[]
+  cashSettlements CashSettlement[]
+  ekartShipments  EkartShipment[]
+  qrCodes         RazorpayQRCode[]
+  businessLocation BusinessLocation? @relation(fields: [businessLocationId], references: [id], onDelete: SetNull)
+
+  deliveryBoyLedgers DeliveryBoyLedger[]
+
+  deliveryBoyLedgerSettlements DeliveryBoyLedgerSettlement[]
+
+  orderStatuses OrderStatus[]
+
+  facebookAdsLeads FacebookAdsLead[] @relation("FacebookLeadOrder")
+
+  ivrMarketingCalls IvrMarketingCall[]
+
+  darkStoreCommissions DarkStoreCommission[]
+}

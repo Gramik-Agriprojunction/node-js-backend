@@ -1,0 +1,9 @@
+model State {
+  id            Int                           @id @default(autoincrement())
+  name          String                        @unique
+  cartItems     CartItem[]
+  variantPrices ProductVariantLocationPrice[]
+  crops         CropState[]
+  postOffices   PostOffice[]
+  districts     District[]
+}

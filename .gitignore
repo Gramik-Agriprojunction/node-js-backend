@@ -1,0 +1,14 @@
+node_modules
+dist
+.DS_Store
+.env
+.env*
+.env.local
+.env.*.local
+.env.development
+.env.production
+.cursor/
+
+# Firebase service account (never commit)
+fcm.json
+prisma/models/db_backup.sql

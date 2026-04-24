@@ -1,0 +1,17 @@
+model OrderCommissionLog {
+  id             Int      @id @default(autoincrement())
+  orderId        Int      @map("order_id")
+  targetId       Int      @map("target_id")
+  roleId         Int      @map("role_id")
+  achievedBefore Float    @map("achieved_before")
+  achievedAfter  Float    @map("achieved_after")
+  orderCount     Int?     @map("order_count")
+  orderAmount    Float?   @map("order_amount")
+  earnedAmount   Float?   @map("earned_amount")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  @@index([orderId])
+  @@index([targetId])
+  @@index([roleId])
+  @@map("order_commission_logs")
+}

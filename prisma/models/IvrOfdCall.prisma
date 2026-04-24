@@ -1,0 +1,12 @@
+/// Laravel `ivr_ofd_calls` — dynamic IVR rows keyed by order_id.
+model IvrOfdCall {
+  id        Int      @id @default(autoincrement())
+  orderId   String   @unique @map("order_id")
+  phone     String
+  dtmf      String?
+  leadid    String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("ivr_ofd_calls")
+}

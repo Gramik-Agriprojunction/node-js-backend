@@ -1,0 +1,9 @@
+model Campaign {
+  id         Int      @id @default(autoincrement())
+  campaignId Int      @unique @map("campaignId")
+  name       String
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@map("campaigns")
+}

@@ -1,0 +1,21 @@
+model EkartShipment {
+  id         Int     @id @default(autoincrement())
+  orderId    Int     @map("order_id")
+  trackingId String? @unique @map("tracking_id")
+  status     String  @default("CREATED")
+  partner    String  @default("EKART")
+
+  shipmentRequest  Json? @map("shipment_request")
+  shipmentResponse Json? @map("shipment_response")
+  cancelResponse   Json? @map("cancel_response")
+  labelUrl         String? @map("label_url")
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([orderId, createdAt])
+  @@index([trackingId])
+  @@map("ekart_shipments")
+}

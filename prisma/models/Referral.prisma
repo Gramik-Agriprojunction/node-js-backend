@@ -1,0 +1,7 @@
+model Referral {
+  id           Int     @id @default(autoincrement())
+  referredBy   String? @map("referred_by")
+  rewardAmount Float?  @map("reward_amount")
+  code         String? @unique
+  user         User?
+}

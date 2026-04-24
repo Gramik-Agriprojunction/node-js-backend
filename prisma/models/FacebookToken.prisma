@@ -1,0 +1,9 @@
+model FacebookToken {
+  id           Int       @id @default(autoincrement())
+  accessToken  String    @map("access_token") @db.Text
+  expiresAt    DateTime? @map("expires_at") @db.Timestamp(6)
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  @@map("facebook_tokens")
+}

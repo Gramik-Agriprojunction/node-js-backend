@@ -1,0 +1,9 @@
+model CropState {
+  id      Int   @id @default(autoincrement())
+  cropId  Int
+  stateId Int
+  crop    Crop  @relation(fields: [cropId], references: [id], onDelete: Cascade)
+  state   State @relation(fields: [stateId], references: [id], onDelete: Cascade)
+
+  @@unique([cropId, stateId])
+}

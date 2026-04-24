@@ -1,0 +1,120 @@
+model Feed {
+  id          Int     @id @default(autoincrement())
+  userId      Int     @map("user_id")
+  state       String?
+  district    String?
+  caption     String?
+  description String? @db.Text
+  productId   Int?    @map("product_id") 
+
+  user       User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  media      FeedMedia[]
+  categories FeedCategory[]
+  comments   FeedComment[]
+  likes      FeedLike[]
+  bookmarks  FeedBookmark[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("feeds")
+}
+
+model FeedMedia {
+  id        Int     @id @default(autoincrement())
+  feedId    Int     @map("feed_id")
+  type      String
+  mediaPath String? @map("media_path")
+  mediaUrl  String? @map("media_url")
+  mediaId   String? @map("media_id")
+  response  Json?
+
+  feed Feed @relation(fields: [feedId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("feed_media")
+}
+
+model FeedCategory {
+  id         Int @id @default(autoincrement())
+  feedId     Int @map("feed_id")
+  categoryId Int @map("category_id")
+
+  feed         Feed               @relation(fields: [feedId], references: [id], onDelete: Cascade)
+  feedCategory FeedCategoryMaster @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@unique([feedId, categoryId])
+  @@map("feed_categories")
+}
+
+model FeedComment {
+  id      Int  @id @default(autoincrement())
+  feedId  Int  @map("feed_id")
+  userId  Int  @map("user_id")
+  comment String @db.Text
+
+  feed Feed @relation(fields: [feedId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([feedId, createdAt])
+  @@index([userId, createdAt])
+  @@map("feed_comments")
+}
+
+model FeedLike {
+  id     Int @id @default(autoincrement())
+  feedId Int @map("feed_id")
+  userId Int @map("user_id")
+
+  feed Feed @relation(fields: [feedId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([feedId, userId])
+  @@index([feedId, createdAt])
+  @@index([userId, createdAt])
+  @@map("feed_likes")
+}
+
+model FeedFollow {
+  id          Int @id @default(autoincrement())
+  followerId  Int @map("follower_id")
+  followingId Int @map("following_id")
+
+  follower  User @relation("FeedFollowFollower", fields: [followerId], references: [id], onDelete: Cascade)
+  following User @relation("FeedFollowFollowing", fields: [followingId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([followerId, followingId])
+  @@index([followerId, createdAt])
+  @@index([followingId, createdAt])
+  @@map("feed_follows")
+}
+
+model FeedBookmark {
+  id     Int @id @default(autoincrement())
+  feedId Int @map("feed_id")
+  userId Int @map("user_id")
+
+  feed Feed @relation(fields: [feedId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([feedId, userId])
+  @@index([feedId, createdAt])
+  @@index([userId, createdAt])
+  @@map("feed_bookmarks")
+}

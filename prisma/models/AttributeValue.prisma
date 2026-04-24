@@ -1,0 +1,14 @@
+model AttributeValue {
+  id            Int                   @id @default(autoincrement())
+  name          String
+  attributeId   Int                   @map("attribute_id")
+  createdBy     Int?                  @map("created_by")
+  updatedBy     Int?                  @map("updated_by")
+  createdAt     DateTime              @default(now()) @map("created_at")
+  updatedAt     DateTime              @updatedAt @map("updated_at")
+  variantValues ProductVariantValue[]
+  attribute     Attribute             @relation(fields: [attributeId], references: [id], onDelete: Cascade)
+
+  @@index([attributeId])
+  @@map("attribute_values")
+}

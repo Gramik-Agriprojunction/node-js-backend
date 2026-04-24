@@ -1,0 +1,25 @@
+enum CategoryStatus {
+  ACTIVE
+  INACTIVE
+}
+
+model Category {
+  id   Int    @id @default(autoincrement())
+  name String
+
+  banner      Int?
+  bannerImage Media? @relation(fields: [banner], references: [id])
+
+  status CategoryStatus @default(ACTIVE)
+
+  subCategories  SubCategory[]
+  products       Product[]
+
+  createdBy Int? @map("created_by")
+  updatedBy Int? @map("updated_by")
+
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime? @updatedAt @map("updated_at")
+
+  @@map("categories")
+}

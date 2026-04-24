@@ -1,0 +1,189 @@
+enum Status {
+
+  ACTIVE
+
+  INACTIVE
+
+  BANNED
+
+}
+ 
+enum SourceType {
+
+  APP
+
+  PP
+
+  TELECALLER
+
+  AGRONOMIST
+
+  LEADS
+
+  FACEBOOK
+
+  MARKETING
+
+}
+ 
+model User {
+
+  id        Int         @id @default(autoincrement())
+
+  email     String?
+
+  name      String?
+
+  mobile    String?     @unique
+  tempUserId String?    @map("temp_user_id")
+  odooId    String?     @unique @map("odoo_id")
+  employeeId String?    @map("employee_id")
+
+  password  String?
+
+  roleId    Int         @map("role_id")
+
+  createdBy Int?        @map("created_by")
+  createdByUserId Int?  @map("created_by_user_id")
+
+  createdByUser  User?  @relation("UserCreatedBy", fields: [createdBy], references: [id])
+
+  createdUsers   User[] @relation("UserCreatedBy")
+
+  coin      Int         @default(0)
+  telecallerId Int?     @map("telecaller_id")
+
+  isUserFormer      Boolean         @default(true)
+
+  status    Status      @default(ACTIVE)
+
+  role      Role        @relation(fields: [roleId], references: [id])
+
+  source    SourceType?
+  verified  Boolean    @default(false)
+ 
+  deviceType String? @map("device_type")
+
+  pnsToken   String? @map("pns_token")
+
+  idProof    String? @map("id_proof")
+
+  isDpp      String? @default("pending") @map("is_dpp")
+
+  reason      String?
+
+  comments    String?
+
+  dppApprovedBy  Int?      @map("dpp_approved_by")
+ 
+  dppApprovedByUser  User?  @relation("DppApprovedBy", fields: [dppApprovedBy], references: [id])
+
+  dppApprovals       User[] @relation("DppApprovedBy")
+ 
+  locationId Int?      @unique @map("location_id")
+
+  location   Location? @relation(fields: [locationId], references: [id])
+ 
+  cattleCountId Int?         @unique @map("cattle_count_id")
+
+  cattleCount   CattleCount? @relation(fields: [cattleCountId], references: [id])
+ 
+  landId Int?  @unique @map("land_id")
+
+  land   Land? @relation(fields: [landId], references: [id])
+ 
+  referralId        Int?         @unique @map("referral_id")
+
+  referral          Referral?    @relation(fields: [referralId], references: [id])
+
+  resetToken        String?      @map("reset_token")
+
+  resetTokenExpiry  DateTime?    @map("reset_token_expiry")
+
+  createdPermission Permission[]
+
+  userCrops         UserCrop[]
+ 
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  updatedAt DateTime  @updatedAt @map("updated_at")
+
+  deletedAt DateTime? @map("deleted_at")
+
+  carts     Cart[]
+  cartsCreatedBy Cart[] @relation("CartCreatedBy")
+
+  farmerCartItems  CartItem[]  @relation("CartItemFarmer")
+
+  farmerOrderItems OrderItem[] @relation("OrderItemFarmer")
+
+  addresses Address[]
+
+  payments  Payment[]
+  cashSettlements CashSettlement[] @relation("CashSettlementLmdUser")
+
+  feeds     Feed[]
+
+  targets  Target[]
+
+  userDetails UserDetails? @relation("UserDetailsToUser")
+
+  wishlists Wishlist[]
+
+  recentlyViewedProducts RecentlyViewedProduct[]
+
+  notifications Notification[]
+
+  botConversations BotConversation[]
+
+  feedComments FeedComment[]
+
+  feedLikes FeedLike[]
+
+  feedBookmarks FeedBookmark[]
+
+  following FeedFollow[] @relation("FeedFollowFollower")
+
+  followers FeedFollow[] @relation("FeedFollowFollowing")
+ 
+  meetingsCreated                    Meeting[]                  @relation("MeetingCreatedBy")
+
+  farmerMeetingAttendancesAsUser      FarmerMeetingAttendance[]   @relation("FarmerMeetingAttendanceUser")
+
+  farmerMeetingAttendancesCreated     FarmerMeetingAttendance[]   @relation("FarmerMeetingAttendanceCreatedBy")
+ 
+  couponUses CouponUse[]
+ 
+  landTreatmentsAsFarmer  LandTreatment[] @relation("LandTreatmentFarmer")
+
+  landTreatmentsCreated   LandTreatment[] @relation("LandTreatmentCreatedBy")
+ 
+  landTreatmentObservationsCreated LandTreatmentObservation[] @relation("LandTreatmentObservationCreatedBy")
+
+  lmdFarmerSurveys LmdFarmerSurvey[] @relation("LmdFarmerSurveyFarmer")
+
+  deliveryBoyLedgers DeliveryBoyLedger[] @relation("DeliveryBoyLedgerUser")
+
+  deliveryBoySettlements       DeliveryBoySettlement[] @relation("DeliveryBoySettlementDeliveryBoy")
+  verifiedDeliveryBoySettlements DeliveryBoySettlement[] @relation("DeliveryBoySettlementVerifiedBy")
+
+  facebookAdsLeadsAsAgent FacebookAdsLead[] @relation("FacebookLeadAgent")
+
+  ivrMarketingCallsAsAgent IvrMarketingCall[] @relation("IvrCallAgent")
+
+  farmerTagLogsAsFarmer FarmerTagLog[] @relation("FarmerTagLogFarmer")
+  farmerTagLogsAsAuthor FarmerTagLog[] @relation("FarmerTagLogAuthor")
+
+  darkStoreCommissions DarkStoreCommission[]
+
+  cattleFeedSalesAsSubject CattleFeedSale[] @relation("CattleFeedSaleSubject")
+  cattleFeedSalesCreatedByAdmin CattleFeedSale[] @relation("CattleFeedSaleAdminCreator")
+ 
+  @@index([roleId])
+
+  @@index([email])
+
+  @@map("users")
+
+}
+ 

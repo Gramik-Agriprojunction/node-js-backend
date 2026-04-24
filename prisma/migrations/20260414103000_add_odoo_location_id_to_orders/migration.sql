@@ -1,0 +1,2 @@
+ALTER TABLE "Order"
+ADD COLUMN IF NOT EXISTS "odoo_location_id" INTEGER;

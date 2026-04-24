@@ -1,0 +1,17 @@
+model ShippingCharge {
+  id                  Int      @id @default(autoincrement())
+  chargeName          String   @unique @map("charge_name")
+  deliveryDescription String?  @map("delivery_description")
+  price               Decimal  @db.Decimal(10, 2)
+  cashOnDelivery      Boolean  @default(false) @map("cash_on_delivery")
+  prepaid             Boolean  @default(false)
+  outOfState          Boolean  @default(false) @map("out_of_state")
+  minOrderPrice       Decimal? @map("min_order_price") @db.Decimal(10, 2)
+  maxOrderPrice       Decimal? @map("max_order_price") @db.Decimal(10, 2)
+  createdBy           Int?     @map("created_by")
+  updatedBy           Int?     @map("updated_by")
+  createdAt           DateTime @default(now()) @map("created_at")
+  updatedAt           DateTime @updatedAt @map("updated_at")
+
+  @@map("shipping_charges")
+}

@@ -1,0 +1,10 @@
+model AssociateMeetingCentre {
+  id         Int       @id @default(autoincrement())
+  centreName String    @map("centre_name")
+  status     String    @default("ACTIVE")
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime  @updatedAt @map("updated_at")
+  meetings   Meeting[]
+
+  @@map("associate_meeting_centres")
+}

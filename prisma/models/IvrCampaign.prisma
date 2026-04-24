@@ -1,0 +1,15 @@
+/// Exotel static IVR campaign rows (Laravel: MarketingController / ReportController updateOrInsert).
+model IvrCampaign {
+  id           Int      @id @default(autoincrement())
+  leadid       String
+  campaignName String   @map("campaign_name")
+  audioFile    String?  @map("audio_file")
+  state        String?
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@index([leadid])
+  @@index([createdAt])
+  @@index([campaignName])
+  @@map("ivr_campaigns")
+}

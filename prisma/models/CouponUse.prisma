@@ -1,0 +1,16 @@
+model CouponUse {
+  id             Int      @id @default(autoincrement())
+  couponId       Int      @map("coupon_id")
+  userId         Int      @map("user_id")
+  orderId        Int?     @map("order_id")
+  discountAmount Float    @map("discount_amount")
+  usedAt         DateTime @default(now()) @map("used_at")
+  coupon         Coupon   @relation(fields: [couponId], references: [id], onDelete: Cascade)
+  order          Order?   @relation(fields: [orderId], references: [id])
+  user           User     @relation(fields: [userId], references: [id])
+
+  @@index([couponId])
+  @@index([userId])
+  @@index([orderId])
+  @@map("coupon_uses")
+}

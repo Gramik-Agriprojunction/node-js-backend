@@ -1,0 +1,15 @@
+model Disease {
+  id          Int       @id @default(autoincrement())
+  diseaseName String    @map("disease_name") @db.VarChar(255)
+  deletedAt   DateTime?
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime? @updatedAt @map("updated_at")
+  status      Status    @default(ACTIVE)
+  createdBy   Int?      @map("created_by")
+
+  stageDiseases CropStageDisease[]
+  products      ProductDisease[]
+
+  @@index([createdBy], map: "diseases_created_by_fkey")
+  @@map("diseases")
+}

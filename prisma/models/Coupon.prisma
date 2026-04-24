@@ -1,0 +1,30 @@
+model Coupon {
+  id          Int          @id @default(autoincrement())
+  code        String       @unique
+  description String?      @db.Text
+  value       Float
+  minAmount   Float        @default(0) @map("min_amount")
+  maxDiscount Float?       @map("max_amount")
+  expiryDate  DateTime?    @map("expiry_date")
+  status      CouponStatus @default(ACTIVE)
+  usageLimit  Int?         @map("usage_limit")
+  usedCount   Int          @default(0) @map("used_count")
+  createdBy   Int?         @map("created_by")
+  updatedBy   Int?         @map("updated_by")
+  createdAt   DateTime     @default(now()) @map("created_at")
+  updatedAt   DateTime?    @updatedAt @map("updated_at")
+  type        CouponType   @default(PERCENTAGE) @map("coupon_type")
+  uses        CouponUse[]
+
+  @@map("coupons")
+}
+
+enum CouponType {
+  PERCENTAGE
+  FLAT
+}
+
+enum CouponStatus {
+  ACTIVE
+  INACTIVE
+}

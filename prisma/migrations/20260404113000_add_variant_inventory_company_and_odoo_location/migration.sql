@@ -1,0 +1,3 @@
+ALTER TABLE "VariantInventory"
+ADD COLUMN IF NOT EXISTS "company_id" INTEGER,
+ADD COLUMN IF NOT EXISTS "odoo_location_id" INTEGER;

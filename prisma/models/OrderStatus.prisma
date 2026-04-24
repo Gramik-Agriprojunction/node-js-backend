@@ -1,0 +1,15 @@
+model OrderStatus {
+  id        Int       @id @default(autoincrement())
+  orderId   Int       @map("order_id")
+  date      DateTime? @db.Timestamp(6)
+  reason    String?
+  status    String
+  slot      String?
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  @@map("order_statuses")
+}

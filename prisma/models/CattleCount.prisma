@@ -1,0 +1,8 @@
+model CattleCount {
+  id      Int   @id @default(autoincrement())
+  cow     Int   @default(0)
+  buffalo Int   @default(0)
+  goat    Int   @default(0)
+  other   Int   @default(0)
+  user    User?
+}

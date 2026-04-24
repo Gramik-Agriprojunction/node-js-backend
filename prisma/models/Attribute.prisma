@@ -1,0 +1,17 @@
+model Attribute {
+  id        Int              @id @default(autoincrement())
+  name      String           @unique
+  status    AttributeStatus  @default(ACTIVE)
+  createdBy Int?             @map("created_by")
+  updatedBy Int?             @map("updated_by")
+  createdAt DateTime         @default(now()) @map("created_at")
+  updatedAt DateTime         @updatedAt @map("updated_at")
+  values    AttributeValue[]
+
+  @@map("attributes")
+}
+
+enum AttributeStatus {
+  ACTIVE
+  INACTIVE
+}

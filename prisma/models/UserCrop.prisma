@@ -1,0 +1,36 @@
+model UserCrop {
+  id         Int       @id @default(autoincrement())
+  sowingDate DateTime? @map("sowing_date")
+  sowingArea Float?    @map("sowing_area")
+  isCurrent  Boolean   @default(true) @map("is_current")
+  variety    String?
+  varietyId Int?       @map("variety_id")
+  seedRate   Float?    @map("seed_rate")
+  cropId     Int       @map("crop_id")
+  landId     Int       @map("land_id")
+  userId     Int       @map("user_id")
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime  @updatedAt @map("updated_at")
+  crop       Crop      @relation(fields: [cropId], references: [id])
+  // Links selected variety (CropVariety.id) via nullable FK column.
+  cropVariety CropVariety? @relation(fields: [varietyId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  selectedVarieties UserCropVariety[]
+  land       Land      @relation(fields: [landId], references: [id])
+  user       User      @relation(fields: [userId], references: [id])
+}
+
+model UserCropVariety {
+  id        Int        @id @default(autoincrement())
+  userCropId Int       @map("user_crop_id")
+  varietyId Int        @map("variety_id")
+  createdAt DateTime   @default(now()) @map("created_at")
+  updatedAt DateTime   @updatedAt @map("updated_at")
+
+  userCrop  UserCrop   @relation(fields: [userCropId], references: [id], onDelete: Cascade)
+  variety   CropVariety @relation(fields: [varietyId], references: [id], onDelete: Cascade)
+
+  @@unique([userCropId, varietyId])
+  @@index([userCropId])
+  @@index([varietyId])
+  @@map("user_crop_varieties")
+}

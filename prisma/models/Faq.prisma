@@ -1,0 +1,10 @@
+model Faq {
+  id        Int      @id @default(autoincrement())
+  question  String
+  answer    String
+  categories String?
+  status    String   @default("ACTIVE")
+  icon      Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

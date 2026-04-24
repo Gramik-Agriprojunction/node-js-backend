@@ -1,0 +1,23 @@
+model IvrMarketingCall {
+  id           Int      @id @default(autoincrement())
+  phone        String
+  dtmf         String?
+  leadid       String?
+  agentId      Int?     @map("agent_id")
+  callDuration Int?     @map("call_duration")
+  campaignName String?  @map("campaign_name")
+  isLeadClosed Boolean  @default(false) @map("is_lead_closed")
+  orderId      Int?     @map("order_id")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  agent User?   @relation("IvrCallAgent", fields: [agentId], references: [id], onDelete: SetNull)
+  order Order? @relation(fields: [orderId], references: [id], onDelete: SetNull)
+
+  @@index([phone])
+  @@index([agentId])
+  @@index([createdAt])
+  @@index([leadid])
+  @@index([orderId])
+  @@map("ivr_marketing_calls")
+}

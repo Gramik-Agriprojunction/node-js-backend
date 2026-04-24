@@ -1,0 +1,18 @@
+model FarmerMeetingAttendance {
+  id           Int     @id @default(autoincrement())
+  meetingId    Int     @map("meeting_id")
+  userId       Int?    @map("user_id")
+  farmerName   String? @map("farmer_name")
+  mobileNumber String? @map("mobile_number")
+  land         String?
+  attendance   String? @default("PRESENT")
+  createdById  Int?    @map("created_by")
+  avgCattle    Float?  @map("avg_cattle")
+  createdBy    User?   @relation("FarmerMeetingAttendanceCreatedBy", fields: [createdById], references: [id])
+  meeting      Meeting @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+  user         User?   @relation("FarmerMeetingAttendanceUser", fields: [userId], references: [id])
+
+  @@index([meetingId])
+  @@index([userId])
+  @@map("farmer_meeting_attendances")
+}

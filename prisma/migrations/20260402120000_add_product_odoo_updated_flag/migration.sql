@@ -1,0 +1,2 @@
+ALTER TABLE "Product"
+ADD COLUMN IF NOT EXISTS "odoo_updated" BOOLEAN NOT NULL DEFAULT false;

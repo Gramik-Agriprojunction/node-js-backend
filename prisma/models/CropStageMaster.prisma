@@ -1,0 +1,22 @@
+model CropStageMaster {
+  id        Int                @id @default(autoincrement())
+  stageId   Int                @map("stage_id")
+  stageName String             @map("stage_name")
+  datStart  Int                @map("dat_start")
+  datEnd    Int                @map("dat_end")
+  pop       String?            @db.Text
+  popTitle  String             @default("") @map("pop_title") @db.Text
+  popIconId Int?               @map("pop_icon_id")
+  cropId    Int                @map("crop_id")
+  varietyId Int?               @map("variety_id")
+  createdAt DateTime           @default(now()) @map("created_at")
+  updatedAt DateTime           @updatedAt @map("updated_at")
+  crop      Crop               @relation(fields: [cropId], references: [id])
+  variety   CropVariety?       @relation(fields: [varietyId], references: [id])
+  popIcon   Media?             @relation("CropStagePopIcon", fields: [popIconId], references: [id])
+  products  CropStageProduct[]
+  diseases  CropStageDisease[]
+
+  @@unique([cropId, varietyId, stageId])
+  @@map("crop_stage_master")
+}

@@ -1,0 +1,18 @@
+model RazorpayQRCode {
+  id          Int       @id @default(autoincrement())
+  qrId        String    @unique @map("qr_id")
+  orderId     Int       @map("order_id")
+  amount      Float
+  imageUrl    String    @map("image_url")
+  status      String    @default("active")
+  usage       String    @default("single_use")
+  paymentId   String?   @map("payment_id")
+  paidAmount  Float?    @map("paid_amount")
+  paidAt      DateTime? @map("paid_at")
+  expiresAt   DateTime  @map("expires_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  order       Order     @relation(fields: [orderId], references: [id])
+
+  @@map("razorpay_qr_codes")
+}

@@ -1,0 +1,13 @@
+model Location {
+  id          Int     @id @default(autoincrement())
+  lat         Float?
+  long        Float?
+  fullAddress String? @map("full_address")
+  state       String?
+  district    String?
+  block       String?
+  pin         String?
+  village     String?
+  weather     String?
+  users       User?
+}

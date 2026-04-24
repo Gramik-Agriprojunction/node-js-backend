@@ -1,0 +1,37 @@
+enum CommissionType {
+  PERCENTAGE
+  FLAT
+}
+
+model Target {
+  id             Int      @id @default(autoincrement())
+  userId         Int
+  roleId         Int
+  month          DateTime @db.Date
+  year           Int?
+  metricType     String?  @map("metric_type")
+  targetType     CommissionType? @default(PERCENTAGE) @map("target_type")
+  orderTarget    Float?   @map("order_target")
+  connectionTarget Float? @map("connection_target")
+  myAgriInputTarget Float? @map("my_agri_input_target")
+  myCattleFeedTarget Float? @map("my_cattle_feed_target")
+  agriInputCommission Float? @map("agri_input_commission")
+  cattleFeedCommission Float? @map("cattle_feed_commission")
+  connectionAgriInputTarget Float? @map("connection_agri_input_target")
+  connectionCattleFeedTarget Float? @map("connection_cattle_feed_target")
+  target         Float
+  achievedTarget Float?
+  extraPercentage Float?  @map("extra_percentage")
+  fixedReward    Float?   @map("fixed_reward")
+  commission     Float
+  commissionType CommissionType @default(PERCENTAGE) @map("commission_type")
+  incentiveEarned Float?  @default(0) @map("incentive_earned")
+  createdAt      DateTime @default(now())
+  createdBy      Int      @map("created_by")
+  updatedAt      DateTime @updatedAt
+
+  user           User     @relation(fields: [userId], references: [id])
+  role           Role     @relation(fields: [roleId], references: [id])
+
+  @@map("targets")
+}

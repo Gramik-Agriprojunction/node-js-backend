@@ -1,0 +1,10 @@
+model District {
+  id          Int          @id @default(autoincrement())
+  name        String
+  stateId     Int?         @map("state_id")
+  state       State?       @relation(fields: [stateId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  postOffices PostOffice[]
+
+  @@index([stateId])
+  @@map("districts")
+}

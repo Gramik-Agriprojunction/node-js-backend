@@ -1,0 +1,10 @@
+/** Singleton row `id = 1`: default % for dark store grower vs direct-order commission. */
+model DarkStoreOrderCommissionConfig {
+  id                           Int      @id @default(1)
+  growerCommissionPercent      Float    @map("grower_commission_percent")
+  directOrderCommissionPercent Float    @map("direct_order_commission_percent")
+  createdAt                    DateTime @default(now()) @map("created_at")
+  updatedAt                    DateTime @updatedAt @map("updated_at")
+
+  @@map("dark_store_order_commission_config")
+}

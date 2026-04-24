@@ -1,0 +1,30 @@
+model Meeting {
+  id                Int                       @id @default(autoincrement())
+  status            String                    @default("PENDING")
+  createdAt         DateTime                  @default(now()) @map("created_at")
+  date              DateTime                  @db.Date
+  primaryAgendaId   Int?                      @map("primary_agenda")
+  meetingTypeId     Int                       @map("meeting_type")
+  associateCentreId Int                       @map("associate_centre")
+  farmerCrops       Json?                     @map("farmer_crops")
+  pincode           String?
+  meetingImages     Json?                     @map("meeting_images")
+  state             String?
+  createdById       Int                       @map("created_by")
+  compProductsId    Int?                      @map("comp_products")
+  district          String?
+  block             String?
+  village           String?
+  avgCattle         Float?                    @map("avg_cattle")
+  attendances       FarmerMeetingAttendance[]
+  associateCentre   AssociateMeetingCentre    @relation(fields: [associateCentreId], references: [id])
+  compProducts      MeetingAgenda?            @relation("MeetingCompProducts", fields: [compProductsId], references: [id])
+  createdByUser     User                      @relation("MeetingCreatedBy", fields: [createdById], references: [id])
+  meetingType       MeetingType               @relation(fields: [meetingTypeId], references: [id])
+  primaryAgenda     MeetingAgenda?            @relation("MeetingPrimaryAgenda", fields: [primaryAgendaId], references: [id])
+
+  @@index([createdById])
+  @@index([createdAt])
+  @@index([date])
+  @@map("meetings")
+}
